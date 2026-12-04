@@ -9,7 +9,7 @@ version '1.4.1'
 
 mavenPublishing {
     coordinates 'io.github.eduardo191-star', 'ARSCLib', version
-    publishToMavenCentral()
+    publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
     signAllPublications()
 
     pom {
