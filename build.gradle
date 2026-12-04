@@ -1,8 +1,42 @@
+plugins {
+    id 'com.vanniktech.maven.publish' version '0.37.0'
+}
 
 apply plugin: 'java'
 
-group 'com.reandroid'
+group 'io.github.eduardo191-star'
 version '1.4.1'
+
+mavenPublishing {
+    coordinates 'io.github.eduardo191-star', 'ARSCLib', version
+    publishToMavenCentral()
+    signAllPublications()
+
+    pom {
+        name = 'ARSCLib'
+        description = 'Android binary resources library'
+        url = 'https://github.com/eduardo191-star/ARSCLib'
+
+        licenses {
+            license {
+                name = 'Apache License, Version 2.0'
+                url = 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+                distribution = 'repo'
+            }
+        }
+        developers {
+            developer {
+                id = 'eduardo191-star'
+                name = 'eduardo191-star'
+            }
+        }
+        scm {
+            connection = 'scm:git:git://github.com/eduardo191-star/ARSCLib.git'
+            developerConnection = 'scm:git:git@github.com:eduardo191-star/ARSCLib.git'
+            url = 'https://github.com/eduardo191-star/ARSCLib'
+        }
+    }
+}
 
 java {
     sourceCompatibility JavaVersion.VERSION_1_8
