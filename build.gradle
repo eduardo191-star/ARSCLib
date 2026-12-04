@@ -38,9 +38,9 @@ mavenPublishing {
     }
 }
 
-java {
-    sourceCompatibility JavaVersion.VERSION_1_8
-    targetCompatibility JavaVersion.VERSION_1_8
+tasks.withType(JavaCompile).configureEach {
+    // Keep Java 8 bytecode/API compatibility even when building with a newer JDK.
+    options.release = 8
 }
 
 if (JavaVersion.current().isJava8Compatible()) {
